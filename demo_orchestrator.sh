@@ -22,7 +22,7 @@ read -r -d '' FULL_PROMPT <<'EOF' || true
 
 ---
 
-Create a Kubernetes project called "20. Microservice 1", and then:
+Create a Kubernetes project called "Microservice 1", and then:
 * Place the project in the "Orchestrator" project group.
 * Configure the Kubernetes steps to use client side apply (client side apply is required by the "Mock K8s" target).
 * Disable verification checks in the Kubernetes steps (verification checks are not supported by the "Mock K8s" target).
@@ -30,7 +30,7 @@ Create a Kubernetes project called "20. Microservice 1", and then:
 
 ---
 
-Create a Kubernetes project called "20. Microservice 2", and then:
+Create a Kubernetes project called "Microservice 2", and then:
 * Place the project in the "Orchestrator" project group.
 * Configure the Kubernetes steps to use client side apply (client side apply is required by the "Mock K8s" target).
 * Disable verification checks in the Kubernetes steps (verification checks are not supported by the "Mock K8s" target).
@@ -38,7 +38,7 @@ Create a Kubernetes project called "20. Microservice 2", and then:
 
 ---
 
-Create an Orchestration project called "20. Kubernetes Microservice Orchestration" managing the projects "20. Microservice 1" and "20. Microservice 2".
+Create an Orchestration project called "Kubernetes Microservice Orchestration" managing the projects "Microservice 1" and "Microservice 2".
 EOF
 
 run_prompt() {
