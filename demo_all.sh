@@ -27,8 +27,10 @@ done
 echo
 echo "##### Summary #####"
 echo "Passed: ${#PASSED[@]}"
-for s in "${PASSED[@]}"; do echo "  $s"; done
+# The ${arr[@]+...} form avoids "unbound variable" errors for empty arrays
+# under set -u in bash 3.2 (the default bash on macOS)
+for s in ${PASSED[@]+"${PASSED[@]}"}; do echo "  $s"; done
 echo "Failed: ${#FAILED[@]}"
-for s in "${FAILED[@]}"; do echo "  $s"; done
+for s in ${FAILED[@]+"${FAILED[@]}"}; do echo "  $s"; done
 
 [[ ${#FAILED[@]} -eq 0 ]]
