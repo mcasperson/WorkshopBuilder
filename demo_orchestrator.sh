@@ -9,7 +9,7 @@ IMAGE="ghcr.io/mcasperson/workshopbuilder:latest"
 read -r -d '' FULL_PROMPT <<'EOF' || true
 * Create a token account called "Mock Token".
 * Create a feed called "Docker Hub" pointing to "https://index.docker.io" using anonymous authentication.
-* Add a target called "Mock K8s", with the tag "Kubernetes", using the token account, pointing to "https://mockk8s.octopusdemos.com", using the health check image "octopusdeploy/worker-tools:6.5.0-ubuntu.22.04" from the "Docker Hub" feed, using the worker pool "Hosted Ubuntu".
+* Add a target called "Mock K8s", with the tag "Kubernetes", using the token account, pointing to "https://k8smock.mcasperson.com", using the health check image "octopusdeploy/worker-tools:6.5.0-ubuntu.22.04" from the "Docker Hub" feed, using the worker pool "Hosted Ubuntu".
 
 ---
 
