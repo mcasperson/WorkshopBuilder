@@ -76,4 +76,4 @@ for i in "${!PROMPTS[@]}"; do
   run_prompt "${PROMPTS[$i]}"$'\n\n'"$COMMON_PROMPT"
 done
 
-octopus build-information upload --space Scratchpad --package-id=com.octopus:octopub-frontend --version=20251210.491.1 --file=buildinfo_example.json --overwrite-mode=OverwriteExisting
+octopus build-information upload --space Scratchpad --package-id=com.octopus:octopub-frontend --version=20261129.926.1 --file=buildinfo_example.json --overwrite-mode=OverwriteExisting
