@@ -16,7 +16,7 @@ COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
 # with a line containing only three dashes (---). Each segment is run as its
 # own call to the workshopbuilder image, in order.
 read -r -d '' FULL_PROMPT <<'EOF' || true
-Create a new progressive deployment project called "18. Progressive rollout".
+Create a new progressive deployment project called "Progressive rollout".
 EOF
 
 run_prompt() {
