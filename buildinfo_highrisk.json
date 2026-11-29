@@ -1,0 +1,21 @@
+{
+  "BuildEnvironment": "GitHub Actions",
+  "Branch": "main",
+  "BuildNumber": "658",
+  "BuildUrl": "https://github.com/OctopusSolutionsEngineering/Octopub/actions/runs/29776705931",
+  "VcsType": "Git",
+  "VcsRoot": "https://github.com/OctopusSolutionsEngineering/Octopub",
+  "VcsCommitNumber": "982860ff9295c75ea3f3f0f963b09f0db3138e4e",
+  "Commits": [
+    {
+      "Id": "7ec4ef85a5aac729b2d3e823307cb4c4caa63d58",
+      "LinkUrl": "https://github.com/OctopusSolutionsEngineering/Octopub/commit/7ec4ef85a5aac729b2d3e823307cb4c4caa63d58",
+      "Comment": "Enhance URL safety and update footer links for improved security"
+    },
+    {
+      "Id": "982860ff9295c75ea3f3f0f963b09f0db3138e4e",
+      "LinkUrl": "https://github.com/OctopusSolutionsEngineering/Octopub/commit/982860ff9295c75ea3f3f0f963b09f0db3138e4e",
+      "Comment": "Update dependencies and enhance project configuration for improved compatibility"
+    }
+  ]
+}
