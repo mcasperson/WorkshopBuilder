@@ -1,17 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IMAGE="ghcr.io/mcasperson/workshopbuilder:latest"
-
-# Shared instructions appended to the end of every prompt
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-COMMON_PROMPT_FILE="$SCRIPT_DIR/common_prompt.txt"
-if [[ ! -f "$COMMON_PROMPT_FILE" ]]; then
-  echo "Missing $COMMON_PROMPT_FILE" >&2
-  exit 1
-fi
-COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
-
 # Paste the full prompt between the EOF markers. Separate individual prompts
 # with a line containing only three dashes (---). Each segment is run as its
 # own call to the workshopbuilder image, in order.
@@ -46,6 +35,17 @@ Allow the runbook to be run from the "Features" environment.
 Add a "Run a kubectl script" step run against the target tag "Kubernetes" and echo the text "Deprovisioning the environment" from a bash script.
 Run the step from the "Hosted Ubuntu" worker pool.
 EOF
+
+IMAGE="ghcr.io/mcasperson/workshopbuilder:latest"
+
+# Shared instructions appended to the end of every prompt
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMMON_PROMPT_FILE="$SCRIPT_DIR/common_prompt.txt"
+if [[ ! -f "$COMMON_PROMPT_FILE" ]]; then
+  echo "Missing $COMMON_PROMPT_FILE" >&2
+  exit 1
+fi
+COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
 
 run_prompt() {
   docker run --rm \

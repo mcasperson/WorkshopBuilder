@@ -1,6 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Paste the full prompt between the EOF markers. Separate individual prompts
+# with a line containing only three dashes (---). Each segment is run as its
+# own call to the workshopbuilder image, in order.
+read -r -d '' FULL_PROMPT <<'EOF' || true
+Create a Script project called "Script App with Runbooks", and then:
+* Add runbooks called "Backup Database", "Restore Database", "Restart Web App", and "Clear Cache"
+* Each runbook should have a single script step that echoes the name of the runbook being run
+* Each runbook must only be run in the "Production" environment
+EOF
+
 IMAGE="ghcr.io/mcasperson/workshopbuilder:latest"
 
 # Shared instructions appended to the end of every prompt
@@ -11,16 +21,6 @@ if [[ ! -f "$COMMON_PROMPT_FILE" ]]; then
   exit 1
 fi
 COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
-
-# Paste the full prompt between the EOF markers. Separate individual prompts
-# with a line containing only three dashes (---). Each segment is run as its
-# own call to the workshopbuilder image, in order.
-read -r -d '' FULL_PROMPT <<'EOF' || true
-Create a Script project called "Script App with Runbooks", and then:
-* Add runbooks called "Backup Database", "Restore Database", "Restart Web App", and "Clear Cache"
-* Each runbook should have a single script step that echoes the name of the runbook being run
-* Each runbook must only be run in the "Production" environment
-EOF
 
 run_prompt() {
   docker run --rm \
