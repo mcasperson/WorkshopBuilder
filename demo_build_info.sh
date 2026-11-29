@@ -18,7 +18,7 @@ COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
 read -r -d '' FULL_PROMPT <<'EOF' || true
 Create a Script project called "Script App with Build Information", and then:
 * Add a Maven feed called "Octopus Maven Feed" pointing to https://octopus-sales-public-maven-repo.s3.ap-southeast-2.amazonaws.com/snapshot with anonymous authentication
-* Add a reference package to the script step from the Maven feed "Octopus Maven Feed" with the package ID "com.octopus:octopub-frontend"
+* Add a reference package to the script step from the Maven feed "Octopus Maven Feed" with the package ID "com.octopus:octopub-frontend" and fixed version of "20261129.926.1"
 EOF
 
 run_prompt() {
