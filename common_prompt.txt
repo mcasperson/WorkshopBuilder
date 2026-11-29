@@ -7,3 +7,4 @@ If the prompt creates a project:
 * Link any AWS accounts to "AWS OIDC"
 * If the project does not reference any AWS or Azure accounts, do not link anything to the "Azure OIDC" or "AWS OIDC" accounts
 * Do not add any variables or link library variable sets if the prompt is to create or add a runbook on its own to an existing project
+* Replace all mentions of "GHCR Anonymous" with "GitHub Container Registry"
