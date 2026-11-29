@@ -1,0 +1,9 @@
+If the prompt creates a project:
+* Link the "Easy Mode Administration" library variable set to any new projects
+* Set the value of the project variable "Project.Octopus.Api.Key" to "#{LibraryVariableSet.Octopus.ApiKey}". The variable must be a regular variable, not a sensitive variable. There must only be one "octopusdeploy_variable" resource with the name "Project.Octopus.Api.Key" in the project.
+* Set the value of the project variable "Project.Claude.ApiKey" to "#{LibraryVariableSet.Claude.ApiKey}". The variable must be a regular variable, not a sensitive variable. There must only be one "octopusdeploy_variable" resource with the name "Project.Claude.ApiKey" in the project.
+* Set the value of the project variable "Project.GitHub.PAT" to "#{LibraryVariableSet.GitHub.PAT}". The variable must be a regular variable, not a sensitive variable. There must only be one "octopusdeploy_variable" resource with the name "Project.GitHub.PAT" in the project.
+* Link any Azure accounts to "Azure OIDC"
+* Link any AWS accounts to "AWS OIDC"
+* If the project does not reference any AWS or Azure accounts, do not link anything to the "Azure OIDC" or "AWS OIDC" accounts
+* Do not add any variables or link library variable sets if the prompt is to create or add a runbook on its own to an existing project

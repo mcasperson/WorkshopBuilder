@@ -3,6 +3,15 @@ set -euo pipefail
 
 IMAGE="ghcr.io/mcasperson/workshopbuilder:latest"
 
+# Shared instructions appended to the end of every prompt
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+COMMON_PROMPT_FILE="$SCRIPT_DIR/common_prompt.txt"
+if [[ ! -f "$COMMON_PROMPT_FILE" ]]; then
+  echo "Missing $COMMON_PROMPT_FILE" >&2
+  exit 1
+fi
+COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
+
 # Paste the full prompt between the EOF markers. Separate individual prompts
 # with a line containing only three dashes (---). Each segment is run as its
 # own call to the workshopbuilder image, in order.
@@ -62,7 +71,7 @@ docker pull "$IMAGE"
 
 for i in "${!PROMPTS[@]}"; do
   echo "=== Running prompt $((i + 1)) of ${#PROMPTS[@]} ==="
-  run_prompt "${PROMPTS[$i]}"
+  run_prompt "${PROMPTS[$i]}"$'\n\n'"$COMMON_PROMPT"
 done
 
 octopus build-information upload \
