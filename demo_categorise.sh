@@ -20,7 +20,7 @@ fi
 COMMON_PROMPT="$(cat "$COMMON_PROMPT_FILE")"
 
 run_prompt() {
-  docker run --rm \
+  docker run --rm --pull always \
     -v workshopbuilder-data:/var/lib/azurite \
     -e ANTHROPIC_API_KEY \
     -e OCTOPUS_CLI_API_KEY \
@@ -65,9 +65,6 @@ if [[ ${#PROMPTS[@]} -eq 0 ]]; then
   echo "No prompts found in FULL_PROMPT" >&2
   exit 1
 fi
-
-# Pull once up front rather than on every run
-docker pull "$IMAGE"
 
 for i in "${!PROMPTS[@]}"; do
   echo "=== Running prompt $((i + 1)) of ${#PROMPTS[@]} ==="
