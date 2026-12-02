@@ -10,6 +10,30 @@ EOF
 
 IMAGE="ghcr.io/mcasperson/workshopbuilder:latest"
 
+# Name of the Octopus space (override with --space)
+SPACE="Scratchpad"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --space)
+      if [[ $# -lt 2 || -z "$2" ]]; then
+        echo "--space requires a value" >&2
+        exit 1
+      fi
+      SPACE="$2"
+      shift 2
+      ;;
+    --space=*)
+      SPACE="${1#--space=}"
+      shift
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      echo "Usage: $0 [--space <space name>]" >&2
+      exit 1
+      ;;
+  esac
+done
+
 # Shared instructions appended to the end of every prompt
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 COMMON_PROMPT_FILE="$SCRIPT_DIR/common_prompt.txt"
@@ -27,7 +51,7 @@ run_prompt() {
     -e OCTOPUS_CLI_SERVER \
     -e MOCKGIT_API_URL \
     -e MOCKGIT_API_KEY \
-    -e PROMPT_SUFFIX=" The current space is \"Scratchpad\"." \
+    -e PROMPT_SUFFIX=" The current space is \"$SPACE\"." \
     "$IMAGE" \
     --query "$1"
 }
@@ -72,7 +96,7 @@ for i in "${!PROMPTS[@]}"; do
 done
 
 octopus build-information upload \
-  --space "Scratchpad" \
+  --space "$SPACE" \
   --package-id "com.octopus:octopub-frontend" \
   --version "20260721.659.1" \
   --file "buildinfo_lowrisk.json" \
